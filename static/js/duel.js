@@ -153,7 +153,7 @@ async function send(url, payload) {
 }
 
 function render(round) {
-    if (!round) { window.location.href = '/lobby'; return; }
+    if (!round) { window.dvNavigate('/lobby'); return; }
     latestRound = round;
     if (displayedRoundId !== round.id) {
         displayedRoundId = round.id;
@@ -241,7 +241,8 @@ function render(round) {
         list.append(card);
     });
     action.append(list);
-    if (round.user_vote) notice.textContent = 'Ваш лайк уже зараховано.';
+    if (round.is_duelist) notice.textContent = 'Учасники дуелі не голосують за відповіді.';
+    else if (round.user_vote) notice.textContent = 'Ваш лайк уже зараховано.';
 }
 
 async function poll() {
@@ -260,7 +261,7 @@ connectRoomSocket({
             return;
         }
         stopWheelTimers();
-        window.location.href = state.activity_type === 'quiz' ? '/quiz' : '/lobby';
+        window.dvNavigate(state.activity_type === 'quiz' ? '/quiz' : '/lobby');
     },
     duel() { poll(); },
 });
